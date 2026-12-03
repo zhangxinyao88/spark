@@ -107,7 +107,15 @@ The `spark-pipelines init` command, described below, makes it easy to generate a
 
 The `spark-pipelines` command line interface (CLI) is the primary way to manage a pipeline.
 
-`spark-pipelines` is built on top of `spark-submit`, meaning that it supports all cluster managers supported by `spark-submit`. It supports all `spark-submit` arguments except for `--class`.
+`spark-pipelines` uses `spark-submit` to launch a Spark Connect client. By default, it starts
+a local Spark Connect server. To run a pipeline on an existing Spark Connect server, pass
+`--remote sc://host:port`. To use a specific cluster manager, configure the Spark Connect
+server for that cluster manager and connect to it with `--remote`.
+
+The CLI always supplies a remote setting to `spark-submit`, so `--master` and
+`--deploy-mode` are unsupported even when `--remote` is omitted. The CLI also rejects
+`--class`. See the [Spark Submit documentation](submitting-applications.html#launching-applications-with-spark-submit)
+for options such as `--conf` and `--driver-memory`.
 
 ### `spark-pipelines init`
 
@@ -117,9 +125,7 @@ The `spark-pipelines` command line interface (CLI) is the primary way to manage 
 
 `spark-pipelines run` launches an execution of a pipeline and monitors its progress until it completes.
 
-Since `spark-pipelines` is built on top of `spark-submit`, it supports all `spark-submit` arguments except for `--class`. For the complete list of available parameters, see the [Spark Submit documentation](https://spark.apache.org/docs/latest/submitting-applications.html#launching-applications-with-spark-submit).
-
-It also supports several pipeline-specific parameters:
+The command supports several pipeline-specific parameters:
 
 * `--spec PATH` - Path to the pipeline specification file. If not provided, the CLI will look in the current directory and parent directories for one of the files:
   * `spark-pipeline.yml`
@@ -166,9 +172,7 @@ spark-pipelines run --remote sc://my-cluster:15002
 - Analysis errors – e.g. selecting from a table or a column that doesn't exist
 - Graph validation errors - e.g. cyclic dependencies
 
-Since `spark-pipelines` is built on top of `spark-submit`, it supports all `spark-submit` arguments except for `--class`. For the complete list of available parameters, see the [Spark Submit documentation](https://spark.apache.org/docs/latest/submitting-applications.html#launching-applications-with-spark-submit).
-
-It also supports the pipeline-specific `--spec` parameter (see description above in the `run` section).
+The command supports the pipeline-specific `--spec` parameter (see description above in the `run` section).
 
 ## Programming with SDP in Python
 
