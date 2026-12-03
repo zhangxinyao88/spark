@@ -112,7 +112,8 @@ To build Spark and its example programs, run:
 ./build/mvn -DskipTests clean package
 ```
 
-(You do not need to do this if you downloaded a pre-built package.)
+The command builds Spark without running tests. If you downloaded a pre-built package,
+you can skip this build step.
 
 More detailed documentation is available from the project site, at
 ["Building Spark"](https://spark.apache.org/docs/latest/building-spark.html).
